@@ -2,3 +2,6 @@ node_modules/
 .env
 .DS_Storesrc/uploads/
 src/logs/
+
+src/uploads/
+src/logs/
