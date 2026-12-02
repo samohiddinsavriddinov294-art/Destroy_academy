@@ -3,7 +3,7 @@ import argon from "argon2";
 
 class TeacherService {
   async addTeacher(req) {
-    const { fullname, phone, password, experience, job, site } = req.body;
+    const { fullname, phone, password, experience, job, site, description, facebook, telegram, instagram, linkedin, github } = req.body;
 
     const existTeacher = await pool.query(
       "select * from teachers where phone = $1",
@@ -20,8 +20,21 @@ class TeacherService {
     const hashPassword = await argon.hash(password);
 
     await pool.query(
-      "insert into teachers(fullname, phone, password, experience, job, site) values($1, $2, $3, $4, $5, $6)",
-      [fullname, phone, hashPassword, experience, job, site],
+      "insert into teachers(fullname, phone, password, experience, job, site, description, facebook, telegram, instagram, linkedin, github) values($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
+      [
+        fullname,
+        phone,
+        hashPassword,
+        experience,
+        job,
+        site,
+        description,
+        facebook,
+        telegram,
+        instagram,
+        linkedin,
+        github,
+      ],
     );
 
     return {
@@ -32,7 +45,7 @@ class TeacherService {
 
   async getAllTeachers() {
     const teachers = await pool.query(
-      "select id, fullname, phone, experience, job, site, created_at from teachers",
+      "select id, fullname, phone, experience, job, site, created_at, role, status from teachers",
     );
 
     return {
@@ -62,7 +75,6 @@ class TeacherService {
         ? ", " + `phone='${phone}'`
         : `phone='${phone}'`
       : "";
-
 
     await pool.query(`update teachers set ${info} where id=$1`, [teacherId]);
 

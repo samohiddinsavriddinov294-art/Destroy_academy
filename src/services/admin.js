@@ -33,7 +33,7 @@ class AdminServices {
 
   async getAllAdmins() {
     const admins = await pool.query(
-      "select id, fullname, phone, photo, status, created_at from admins",
+      "select id, fullname, phone, photo, status, role, created_at from admins",
     );
 
     return {
@@ -96,7 +96,7 @@ class AdminServices {
       };
     }
 
-    await pool.query("delete from admins where id = $1", [adminId]);
+    await pool.query("update admins set status='inactive' where id=$1", [adminId]);
 
     return {
       status: 200,

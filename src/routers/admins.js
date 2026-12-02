@@ -5,9 +5,9 @@ import middleware from '../middlewares/validations.js'
 const router = express.Router();
 
 router
-    .get('/api/admins/all', adminController.getAllAdmins)
-    .post("/api/admins",middleware.createAdmin, adminController.createAdmin)
-    .put('/api/admins/:adminId', middleware.updateAdminMiddle, adminController.updateAdmin)
-    .delete('/api/admins/:adminId', adminController.deleteAdmin)
+    .get('/admins/all', adminController.getAllAdmins)
+    .post("/admins",middleware.createAdmin, adminController.createAdmin)
+    .put('/admins/:adminId', middleware.updateAdminMiddle, adminController.updateAdmin)
+    .delete('/admins/:adminId', adminController.deleteAdmin)
 
 export default router;
