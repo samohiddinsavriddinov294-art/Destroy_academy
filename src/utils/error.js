@@ -45,3 +45,11 @@ export class UnAuthorizationError extends Error {
         this.message = message
     }
 }
+
+export class UnsupportedMediaTypeError extends Error {
+  constructor(status, message) {
+    super();
+    this.status = status;
+    this.message = message;
+  }
+}
