@@ -54,6 +54,17 @@ class TeacherService {
     };
   }
 
+  async myCourses(req, next) {
+      const teacherId = req.user.id 
+
+      const courses = await pool.query('select * from courses where teacher_id = $1', [teacherId])
+
+      return {
+        status: 200,
+        data: courses.rows
+      }
+  }
+
   async updateTeacher(req) {
     const { teacherId } = req.params;
     const { fullname, phone } = req.body;

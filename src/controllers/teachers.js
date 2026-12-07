@@ -12,6 +12,13 @@ class TeacherController {
     return res.status(resData.status).json(resData);
   }
 
+  async myCourses(req, res, next) {
+    let resData = await teacherService.myCourses(req, next)
+    if(resData){
+      return res.status(resData.status).json(resData)
+    }
+  }
+
   async updateTeacher(req, res) {
     let resData = await teacherService.updateTeacher(req);
 
