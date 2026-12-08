@@ -7,6 +7,10 @@ import roleGuard from "../middlewares/role.guard.js";
 
 const router = express.Router();
 
-router.post("/sections",authGuard,roleGuard('admin', 'teacher'),middleware.addSectionMiddle,sectionController.addSection,);
+router
+    .get('/sections/:courseId',authGuard,roleGuard('teacher', 'admin'), sectionController.getSectionByCourseId)
+    .post("/sections",authGuard,roleGuard('admin', 'teacher'),middleware.addSectionMiddle,sectionController.addSection,)
+    .patch('/sections/:sectionId', authGuard, roleGuard('admin', 'teacher'), middleware.updateSectionMiddle, sectionController.updateSection)
+    .delete('/sections/:sectionId', authGuard, roleGuard('teacher', 'admin'), sectionController.deleteSection)
 
 export default router; 

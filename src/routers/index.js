@@ -4,6 +4,8 @@ import categoryRouter from './categories.js';
 import courseRouter from './courses.js';
 import authRouter from './auth.js'
 import sectionRouter from './sections.js'
+import lessonRouter from './lessons.js'
+
 import express from 'express'
 
 const router = express.Router()
@@ -14,6 +16,7 @@ router.use('/api', categoryRouter)
 router.use('/api', courseRouter)
 router.use('/api', authRouter)
 router.use('/api', sectionRouter)
+router.use('/api', lessonRouter)
  
 
 
