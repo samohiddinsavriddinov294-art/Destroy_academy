@@ -7,6 +7,8 @@ import sectionRouter from './sections.js'
 import lessonRouter from './lessons.js'
 import materialRouter from './materials.js'
 import taskRouter from './tasks.js'
+import examRouter from './exams.js'
+
 
 
 
@@ -23,6 +25,8 @@ router.use('/api', sectionRouter)
 router.use('/api', lessonRouter)
 router.use('/api', materialRouter)
 router.use('/api', taskRouter)
+router.use('/api', examRouter)
+
 
  
 
