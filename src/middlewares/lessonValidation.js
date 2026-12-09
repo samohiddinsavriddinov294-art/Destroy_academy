@@ -14,11 +14,6 @@ class LessonMiddleware {
     if (!req.files) {
       return next(new BadRequestError(400, "Video file is required!"));
     }
-
-    if (!req.files.file) {
-      return next(new BadRequestError(400, "Video file is required!"));
-    }
-
     next();
   }
 

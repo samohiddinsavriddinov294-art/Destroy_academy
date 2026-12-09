@@ -7,7 +7,7 @@ import { BadRequestError } from "../utils/error.js";
 class MaterialMiddleware {
   addMaterialMiddle(req, res, next) {
     if (!req.body) {
-      return next(new BadRequestError(400, "Body data is required!"));
+      return next(new BadRequestError(400, "Body is required!"));
     }
 
     const { error } = addMaterialSchema.validate(req.body);
@@ -16,10 +16,6 @@ class MaterialMiddleware {
     }
 
     if (!req.files) {
-      return next(new BadRequestError(400, "Material file is required!"));
-    }
-
-    if (!req.files.file) {
       return next(new BadRequestError(400, "Material file is required!"));
     }
 

@@ -6,6 +6,8 @@ import authRouter from './auth.js'
 import sectionRouter from './sections.js'
 import lessonRouter from './lessons.js'
 import materialRouter from './materials.js'
+import taskRouter from './tasks.js'
+
 
 
 import express from 'express'
@@ -20,6 +22,8 @@ router.use('/api', authRouter)
 router.use('/api', sectionRouter)
 router.use('/api', lessonRouter)
 router.use('/api', materialRouter)
+router.use('/api', taskRouter)
+
  
 
 
